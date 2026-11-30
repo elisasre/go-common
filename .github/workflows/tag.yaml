@@ -15,11 +15,11 @@ jobs:
     timeout-minutes: 5
 
     steps:
-    - uses: actions/checkout@v7
+    - uses: actions/checkout@v7.0.1
       with:
         fetch-depth: 1
 
-    - uses: elisa-actions/setup-go-and-mage@v2
+    - uses: elisa-actions/setup-go-and-mage@v2.0.0
       with:
           modFile: ./v2/go.mod
 
