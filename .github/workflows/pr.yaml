@@ -18,11 +18,11 @@ jobs:
       id-token: write
       contents: read
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 1
 
-      - uses: elisa-actions/setup-go-and-mage@v2
+      - uses: elisa-actions/setup-go-and-mage@v2.0.0
         with:
           modFile: go.mod
 
@@ -33,7 +33,7 @@ jobs:
         run: mage go:unitTest
 
       - name: Upload test coverage to codecov
-        uses: codecov/codecov-action@v7
+        uses: codecov/codecov-action@v7.1.1
         with:
           url: https://codecov.csf.elisa.fi
           flags: unit
@@ -51,6 +51,6 @@ jobs:
       github.event.pull_request.user.login == 'elisa-repo-updater[bot]'
     steps:
       - name: Automerge dependabot and repo-updater PR's
-        uses: elisa-actions/automerge@v1
+        uses: elisa-actions/automerge@v1.2.0
         with:
           github-token: ${{ secrets.DOPS_SRE_PAT }}
