@@ -76,11 +76,7 @@ func (tp *TracerProvider) Init() error {
 		tp.ctx = context.Background()
 	}
 
-	attrs := []attribute.KeyValue{
-		tp.serviceName,
-		tp.environment,
-	}
-	attrs = append(attrs, tp.customAttributes...)
+	attrs := append([]attribute.KeyValue{tp.serviceName, tp.environment}, tp.customAttributes...)
 
 	res, err := resource.New(tp.ctx,
 		resource.WithAttributes(attrs...),

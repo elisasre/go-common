@@ -19,7 +19,7 @@ func (store *DB) ListJWTKeys(c context.Context) ([]auth.JWTKey, error) {
 
 func (store *DB) RotateJWTKeys(c context.Context, payload auth.JWTKey) error {
 	store.keys = append(store.keys, payload)
-	out := []auth.JWTKey{}
+	out := make([]auth.JWTKey, 0, len(store.keys))
 	for _, key := range store.keys {
 		if key.KID != payload.KID {
 			key.PrivateKey = nil

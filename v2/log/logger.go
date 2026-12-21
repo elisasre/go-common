@@ -84,15 +84,13 @@ func resolveTraceContext(tc *TraceContext) *resolvedTraceContext {
 // Note: LOG_FORMAT can't be changed at runtime.
 func NewDefaultEnvLogger(opts ...Opt) *slog.Logger {
 	b := &builder{opts: &slog.HandlerOptions{}}
-	defaults := []Opt{
+	opts = append([]Opt{
 		WithHandlerFn(ParseFormatFromEnv()),
 		WithLeveler(ParseLogLevelFromEnv()),
 		WithOutput(os.Stdout),
 		WithSource(ParseSourceFromEnv()),
 		WithShortSource(true),
-	}
-
-	opts = append(defaults, opts...)
+	}, opts...)
 	for _, opt := range opts {
 		opt(b)
 	}
