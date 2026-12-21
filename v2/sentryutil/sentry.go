@@ -59,10 +59,7 @@ func ErrorUnlessIgnored(ctx context.Context, err error, ignoredErrs ...error) {
 func MakeTransaction(ctx context.Context, name string, opts ...sentry.SpanOption) (context.Context, *sentry.Span, *sentry.Hub) {
 	var hub *sentry.Hub
 	ctx, hub = setHubToContext(ctx)
-	options := []sentry.SpanOption{
-		sentry.WithOpName(name),
-	}
-	options = append(options, opts...)
+	options := append([]sentry.SpanOption{sentry.WithOpName(name)}, opts...)
 	transaction := sentry.StartTransaction(ctx,
 		name,
 		options...,

@@ -103,7 +103,10 @@ func file(t T, data []byte, override bool) []byte {
 	fileName := strings.ReplaceAll(fmt.Sprintf("%s/%s.golden", folderName, testName), " ", "_")
 	if override {
 		require.NoError(t, os.MkdirAll(folderName, 0o755))
-		require.NoError(t, os.WriteFile(fileName, data, 0o600))
+		root, err := os.OpenRoot(".")
+		require.NoError(t, err)
+		defer root.Close()
+		require.NoError(t, root.WriteFile(fileName, data, 0o600))
 	}
 
 	b, err := os.ReadFile(fileName)

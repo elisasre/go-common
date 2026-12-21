@@ -69,14 +69,12 @@ func (p *Prometheus) Init() (err error) {
 		p.ReqCntURLLabelMappingFn = func(c *gin.Context) string { return c.Request.URL.Path }
 		p.SkipMetricsURLFn = func(c *gin.Context) bool { return false }
 
-		collectors := []prometheus.Collector{
+		collectors := append([]prometheus.Collector{
 			collectors.NewProcessCollector(collectors.ProcessCollectorOpts{}),
 			collectors.NewGoCollector(),
 			p.reqCnt,
 			p.reqDur,
-		}
-
-		collectors = append(collectors, p.cs...)
+		}, p.cs...)
 		for _, c := range collectors {
 			if err = p.reg.Register(c); err != nil {
 				return

@@ -34,7 +34,7 @@ func TestRecoverWithContext(t *testing.T) {
 		{
 			name:  "runtime error",
 			cause: "panic: runtime error: index out of range",
-			fn:    func() { _ = []int{}[1] },
+			fn:    func() { _ = indexAt([]int{}, 1) },
 		},
 	}
 
@@ -127,3 +127,5 @@ func TestErrorDoesntPanic(t *testing.T) {
 	ErrorUnlessIgnored(ctx, context.Canceled)
 	ErrorUnlessIgnored(ctx, context.DeadlineExceeded, context.Canceled, context.DeadlineExceeded)
 }
+
+func indexAt(s []int, i int) int { return s[i] }

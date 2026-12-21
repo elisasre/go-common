@@ -34,6 +34,7 @@ const (
 var ignoreMethods = []string{"GET", "HEAD", "OPTIONS", "TRACE"}
 
 // New creates new CSRF middleware for gin.
+//
 // Deprecated: Use NewV2.
 func New(excludePaths []string) gin.HandlerFunc {
 	return func(c *gin.Context) {
